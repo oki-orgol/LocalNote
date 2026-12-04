@@ -30,7 +30,9 @@ object  DbProvider {
         return instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder<AppDatabase>(
                 context.applicationContext, "local-note.db"
+
             ).setDriver(BundledSQLiteDriver())
+                .addMigrations(MIGRATION_1_2)
                 .build().also { instance = it }
         }
     }
