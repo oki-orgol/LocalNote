@@ -47,7 +47,8 @@ fun MemoCreateScreen(userId: String, onDone: () -> Unit){
             saving.value = true
             scope.launch {
                 try {
-                    throw RuntimeException("デバッグエラー")
+                    // メモ登録保存エラー用
+                    // throw RuntimeException("デバッグエラー")
                     dao.insert(
                         MemoEntity(
                             userId = userId,

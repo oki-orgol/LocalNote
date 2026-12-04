@@ -17,6 +17,7 @@ import jp.co.human.localnote.ui.screen.RegisterScreen
 fun App(){
     val nav = rememberNavController()
     val userId = rememberSaveable { mutableStateOf("") }
+    // TODO: navhostここ
     NavHost(navController = nav, startDestination = "login"){
         composable("login") {
             LoginScreen(
@@ -33,8 +34,8 @@ fun App(){
             HomeScreen(
                 userId = userId.value,
                 onLogout = {
-                userId.value = ""
-                nav.navigate("login") {
+                    userId.value = ""
+                    nav.navigate("login") {
                     popUpTo(0) { inclusive = true}
                 }
             },
@@ -50,7 +51,7 @@ fun App(){
             RegisterScreen(onDone = {nav.popBackStack()})
         }
         composable("profile"){
-            ProfileScreen(/*userId.value*/"not_exist_id",
+            ProfileScreen(userId.value,
                 onBack = { nav.popBackStack() },
                 onLogout = {
                     userId.value = ""
