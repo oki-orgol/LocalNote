@@ -9,6 +9,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import jp.co.human.localnote.ui.screen.HomeScreen
 import jp.co.human.localnote.ui.screen.LoginScreen
+import jp.co.human.localnote.ui.screen.MemoCreateScreen
 import jp.co.human.localnote.ui.screen.ProfileScreen
 import jp.co.human.localnote.ui.screen.RegisterScreen
 
@@ -37,9 +38,13 @@ fun App(){
                     popUpTo(0) { inclusive = true}
                 }
             },
-            onProfile = {
-                nav.navigate("profile")
-            })
+                onProfile = {
+                    nav.navigate("profile")
+                },
+                onNewMemo = {
+                    nav.navigate("memo/new")
+                }
+            )
         }
         composable("register") {
             RegisterScreen(onDone = {nav.popBackStack()})
@@ -52,7 +57,12 @@ fun App(){
                     nav.navigate("login"){
                         popUpTo(0){ inclusive = true }
                     }
-                })
+                }
+            )
+        }
+        composable("memo/new"){
+            MemoCreateScreen(userId.value,
+                onDone = {nav.popBackStack()})
         }
     }
 }
