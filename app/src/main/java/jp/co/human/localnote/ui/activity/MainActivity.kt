@@ -1,6 +1,7 @@
 package jp.co.human.localnote.ui.activity
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -28,6 +29,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        Log.i("miyu", "MainActivity起動 %s".format(savedInstanceState?.toString()))
         setContent {
             LocalNoteTheme {
                 Scaffold {innerPadding ->
