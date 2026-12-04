@@ -9,6 +9,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import jp.co.human.localnote.ui.screen.HomeScreen
 import jp.co.human.localnote.ui.screen.LoginScreen
+import jp.co.human.localnote.ui.screen.MemoCreateScreen
 import jp.co.human.localnote.ui.screen.ProfileScreen
 import jp.co.human.localnote.ui.screen.RegisterScreen
 
@@ -16,6 +17,7 @@ import jp.co.human.localnote.ui.screen.RegisterScreen
 fun App(){
     val nav = rememberNavController()
     val userId = rememberSaveable { mutableStateOf("") }
+    // TODO: navhostここ
     NavHost(navController = nav, startDestination = "login"){
         composable("login") {
             LoginScreen(
@@ -32,27 +34,36 @@ fun App(){
             HomeScreen(
                 userId = userId.value,
                 onLogout = {
-                userId.value = ""
-                nav.navigate("login") {
+                    userId.value = ""
+                    nav.navigate("login") {
                     popUpTo(0) { inclusive = true}
                 }
             },
-            onProfile = {
-                nav.navigate("profile")
-            })
+                onProfile = {
+                    nav.navigate("profile")
+                },
+                onNewMemo = {
+                    nav.navigate("memo/new")
+                }
+            )
         }
         composable("register") {
             RegisterScreen(onDone = {nav.popBackStack()})
         }
         composable("profile"){
-            ProfileScreen(/*userId.value*/"not_exist_id",
+            ProfileScreen(userId.value,
                 onBack = { nav.popBackStack() },
                 onLogout = {
                     userId.value = ""
                     nav.navigate("login"){
                         popUpTo(0){ inclusive = true }
                     }
-                })
+                }
+            )
+        }
+        composable("memo/new"){
+            MemoCreateScreen(userId.value,
+                onDone = {nav.popBackStack()})
         }
     }
 }

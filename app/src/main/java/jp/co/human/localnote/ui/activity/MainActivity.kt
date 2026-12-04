@@ -1,6 +1,9 @@
+
 package jp.co.human.localnote.ui.activity
 
+import android.annotation.SuppressLint
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -16,10 +19,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.lifecycleScope
 import jp.co.human.localnote.app.App
 import jp.co.human.localnote.database.provider.DbProvider
 import jp.co.human.localnote.ui.screen.ScreenFrame
 import jp.co.human.localnote.ui.theme.LocalNoteTheme
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 // import org.w3c.dom.Text
@@ -28,6 +33,15 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        Log.i("miyu", "MainActivity起動 %s".format(savedInstanceState?.toString()))
+
+        // コンポーザブル以外でコルーチンを動かすための書き方
+        this.lifecycleScope.launch {
+            val db = DbProvider.get(this@MainActivity)
+            val memos = db.memoDao().fetchAll()
+            Log.d ("miyu", "memos: %s".format(memos))
+        }
+
         setContent {
             LocalNoteTheme {
                 Scaffold {innerPadding ->
