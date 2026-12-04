@@ -2,8 +2,27 @@ package jp.co.human.localnote.database.provider
 
 import android.content.Context
 import androidx.room3.Room
+import androidx.room3.migration.Migration
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import jp.co.human.localnote.database.AppDatabase
+import androidx.sqlite.SQLiteConnection
+import androidx.sqlite.execSQL
+
+
+val MIGRATION_1_2 = object : Migration(1, 2){
+    override suspend fun migrate(connection: SQLiteConnection){
+        connection.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS memos(
+            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+            userId TEXT NOT NULL,
+            title TEXT NOT NULL,
+            body TEXT NOT NULL
+            )
+            """.trimMargin()
+        )
+    }
+}
 
 object  DbProvider {
     @Volatile private var instance: AppDatabase? = null
