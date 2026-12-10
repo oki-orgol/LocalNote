@@ -9,5 +9,8 @@ data class MemoEntity (
     val id: Long = 0,
     val userId: String,
     val title: String,
-    val body: String
+    val body: String,
+
+    val createdAt: Long,
+    val updatedAt: Long
 )

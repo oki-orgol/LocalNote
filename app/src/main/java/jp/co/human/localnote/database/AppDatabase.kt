@@ -8,7 +8,7 @@ import jp.co.human.localnote.database.Dao.UserDao
 import jp.co.human.localnote.database.entity.MemoEntity
 
 @Database(entities = [UserEntity::class, MemoEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
