@@ -14,7 +14,11 @@ import jp.co.human.localnote.database.entity.UserEntity
 import jp.co.human.localnote.database.provider.DbProvider
 
 @Composable
-fun HomeScreen(userId: String, onLogout: () -> Unit, onProfile: () -> Unit, onNewMemo: () -> Unit){
+fun HomeScreen(userId: String,
+               onLogout: () -> Unit,
+               onProfile: () -> Unit,
+               onNewMemo: () -> Unit,
+               onMemos: () -> Unit){
     val context = LocalContext.current
     val dao = remember { DbProvider.get(context).userDao()}
     val user = remember { mutableStateOf<UserEntity?>(null) }
@@ -37,12 +41,16 @@ fun HomeScreen(userId: String, onLogout: () -> Unit, onProfile: () -> Unit, onNe
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.End)
 
-        Button(onClick = onProfile) {
-            Text("プロフィール編集")
+        Button(onClick = onMemos) {
+            Text("メモ一覧")
         }
 
         Button(onClick = onNewMemo){
             Text("メモを登録")
+        }
+
+        Button(onClick = onProfile) {
+            Text("プロフィール編集")
         }
 
         Button(onClick = onLogout) {
