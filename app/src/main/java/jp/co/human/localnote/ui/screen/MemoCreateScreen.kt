@@ -49,11 +49,16 @@ fun MemoCreateScreen(userId: String, onDone: () -> Unit){
                 try {
                     // メモ登録保存エラー用
                     // throw RuntimeException("デバッグエラー")
+
+                    val currentTime = System.currentTimeMillis()
+
                     dao.insert(
                         MemoEntity(
                             userId = userId,
                             title = title.value.trim(),
-                            body = body.value
+                            body = body.value,
+                            createdAt = currentTime,
+                            updatedAt = currentTime
                         )
                     )
                     onDone()
