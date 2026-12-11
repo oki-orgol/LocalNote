@@ -25,8 +25,9 @@ fun MemoListScreen(userId: String, onOpen:(Long) -> Unit, onBack:() -> Unit){
         if (memos.value.isEmpty()) Text("メモはまだありません")
         LazyColumn(Modifier.weight(1f)){
             items(memos.value, key = {it.id}){memo ->
-                TextButton(onClick = {onOpen(memo.id)}){}
-                Text(memo.title)
+                TextButton(onClick = {onOpen(memo.id)}) {
+                    Text(memo.title)
+                }
             }
         }
     }
