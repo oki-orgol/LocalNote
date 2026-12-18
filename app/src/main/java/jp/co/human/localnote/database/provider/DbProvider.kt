@@ -23,6 +23,16 @@ val MIGRATION_1_2 = object : Migration(1, 2){
         )
     }
 }
+val MIGRATION_2_3 = object : Migration(2, 3){
+    override suspend fun migrate(connection: SQLiteConnection){
+        connection.execSQL(
+            "ALTER TABLE memos ADD COLUMN createdAt INTEGER NOT NULL DEFAULT 0"
+        )
+        connection.execSQL(
+            "ALTER TABLE memos ADD COLUMN updatedAt INTEGER NOT NULL DEFAULT 0"
+        )
+    }
+}
 
 object  DbProvider {
     @Volatile private var instance: AppDatabase? = null
@@ -32,7 +42,7 @@ object  DbProvider {
                 context.applicationContext, "local-note.db"
 
             ).setDriver(BundledSQLiteDriver())
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build().also { instance = it }
         }
     }
