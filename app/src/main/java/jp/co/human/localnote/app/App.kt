@@ -10,6 +10,8 @@ import androidx.navigation.compose.rememberNavController
 import jp.co.human.localnote.ui.screen.HomeScreen
 import jp.co.human.localnote.ui.screen.LoginScreen
 import jp.co.human.localnote.ui.screen.MemoCreateScreen
+import jp.co.human.localnote.ui.screen.MemoDetailScreen
+import jp.co.human.localnote.ui.screen.MemoListScreen
 import jp.co.human.localnote.ui.screen.ProfileScreen
 import jp.co.human.localnote.ui.screen.RegisterScreen
 
@@ -27,7 +29,7 @@ fun App(){
                         popUpTo("login") { inclusive = true}
                     }
                 },
-                onRegister = { nav.navigate("register")}
+                onRegister = { nav.navigate("register") }
             )
         }
         composable("home") {
@@ -44,26 +46,42 @@ fun App(){
                 },
                 onNewMemo = {
                     nav.navigate("memo/new")
+                },
+                onMemos = {
+                    nav.navigate("memos")
                 }
             )
         }
         composable("register") {
             RegisterScreen(onDone = {nav.popBackStack()})
         }
-        composable("profile"){
+        composable("profile") {
             ProfileScreen(userId.value,
                 onBack = { nav.popBackStack() },
                 onLogout = {
                     userId.value = ""
-                    nav.navigate("login"){
+                    nav.navigate("login") {
                         popUpTo(0){ inclusive = true }
                     }
                 }
             )
         }
-        composable("memo/new"){
+        composable("memo/new") {
             MemoCreateScreen(userId.value,
-                onDone = {nav.popBackStack()})
+                onDone = { nav.popBackStack() })
+        }
+        composable("memos") {
+            MemoListScreen(userId.value,
+                onOpen = { id -> nav.navigate("memo/$id") },
+                onBack = { nav.popBackStack() }
+                )
+        }
+        composable("memo/{id}") { entry ->
+            val id = entry.arguments?.getString("id")?.toLongOrNull()
+            if (id != null){
+                MemoDetailScreen(id, userId.value,
+                    onBack = { nav.popBackStack() })
+            }
         }
     }
 }
