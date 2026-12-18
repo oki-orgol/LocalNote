@@ -23,4 +23,10 @@ interface MemoDao {
     @Query("""SELECT * FROM memos
         WHERE id = :id AND userId = :userId LIMIT 1""")
     suspend fun findById(id: Long, userId: String): MemoEntity?
+
+    // メモを更新する
+    @Query("""UPDATE memos SET title = :title, body = :body
+               WHERE id = :id AND userId = :userId""")
+    suspend fun update(id: Long, userId: String,
+                       title: String, body: String): Int
 }
