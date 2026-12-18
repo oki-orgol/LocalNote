@@ -2,6 +2,7 @@ package jp.co.human.localnote.ui.screen
 
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -61,6 +62,10 @@ fun MemoDetailScreen(memoId: Long,userId: String, onBack: () -> Unit) {
             Text(current.title)
             Text(current.body, Modifier.weight(1f)
                 .verticalScroll(rememberScrollState()))
+
+            Button(onClick = { confirmDelete.value = true }) {
+                Text("削除")
+            }
         }
 
         Button(onClick = {
@@ -74,5 +79,31 @@ fun MemoDetailScreen(memoId: Long,userId: String, onBack: () -> Unit) {
                 }
             }
         }) { Text("保存") }
+    }
+
+    // 削除確認ダイアログ
+    if (confirmDelete.value) {
+        AlertDialog(
+            onDismissRequest = { confirmDelete.value = false },
+            title = { Text("このメモを削除しますか？") },
+            text = { Text("削除すると元に戻せません。") },
+            confirmButton = {
+                TextButton(onClick = {
+                    scope.launch {
+                        val rows = dao.delete(memoId, userId)
+                        confirmDelete.value = false
+                        if (rows == 1) onBack()
+                        else error.value = "削除できませんでした"
+                    }
+                }) { Text("削除する") }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    confirmDelete.value = false
+                }) {
+                    Text("キャンセル")
+                }
+            }
+        )
     }
 }
