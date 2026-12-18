@@ -39,4 +39,10 @@ interface MemoDao {
     /** メモを削除する */
     @Query("DELETE FROM memos WHERE id = :id AND userId = :userId")
     suspend fun delete(id: Long, userId: String): Int
+
+    /** タイトルで検索する */
+    @Query("""SELECT * FROM memos WHERE userId = :userId
+              AND instr(title, :keyword) > 0 ORDER BY id DESC""")
+    fun search(userId: String, keyword: String):
+            kotlinx.coroutines.flow.Flow<List<MemoEntity>>
 }
