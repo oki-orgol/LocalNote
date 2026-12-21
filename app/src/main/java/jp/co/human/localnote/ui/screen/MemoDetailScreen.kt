@@ -191,4 +191,3 @@ fun MemoDetailScreenEditCancelConfirmDialog(confirmCancel: MutableState<Boolean>
         }
     )
 }
-
